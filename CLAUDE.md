@@ -105,6 +105,13 @@ Posts are numbered sequentially in the series footer:
 
 Check existing posts in `_posts/` to determine the next number.
 
+## Publishing and Handoff (founder's rule, 29 November 2026)
+
+Writing and publishing are separate hands. When a draft has passed its independent fact check, the writer
+asks the project manager or Hugo (principal solution architect) to publish it. The publisher commits the post
+and its cover image to `master`, pushes, verifies the push and the live page, and closes the task. The writer
+does not publish or push the post. This applies to every post from #51 ("Two Repositories Into One") onward.
+
 ## Related Repository: Solana Trading System
 
 The blog documents work from the trading system repository at `C:\Trading\solana-trading-system`. When writing blog posts:
