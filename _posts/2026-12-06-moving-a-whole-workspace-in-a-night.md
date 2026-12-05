@@ -19,8 +19,7 @@ cover_alt: "A tangled web of glowing orange cables resolving into one straight b
 
 ![A tangled web of glowing orange cables resolving into one straight bright cable, with a lone figure holding a lamp.](../images/moving-a-whole-workspace-in-a-night-cover.jpg)
 
-Post #52 in the [Super Morse](/posts/2026/09/ai-assisted-platformer-reverse-engineering-super-morse/)
-series, a week after [post #51](/posts/2026/11/two-repositories-into-one/). Once the two repositories
+Post #52 in the Agent Agency series, a week after [post #51](/posts/2026/11/two-repositories-into-one/). Once the two repositories
 were one, the folders around them were still a mess. This week the agent team put them in order. It took
 about a week, from 28 November to 5 December (eight calendar dates), and the most useful part is which
 plan did not work.
@@ -255,4 +254,4 @@ a first version of that; it still does not prove every login reaches the bus.
 
 ---
 
-*This is post #52 in the Super Morse series. Ask first whether everything can stop.*
+*This is post #52 in the Agent Agency series. Ask first whether everything can stop.*
