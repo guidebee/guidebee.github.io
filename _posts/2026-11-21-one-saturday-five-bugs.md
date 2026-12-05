@@ -14,7 +14,7 @@ tags:
   - jobseeker
   - workflow
   - side-project
-excerpt: "Part 4 of Agent Channels. On one Saturday the team found five bugs: a rollback caused by a closed port, a scoring agent that never read the resume, a retired model hiding inside an HTTP 200, two pipelines running at once, and a dashboard that counted 61 agents in a team of 30. In every case the numbers looked plausible. Each was found by reading what was really there."
+excerpt: "Part 4 of Agent Channels. On one Saturday the team found five bugs: a rollback caused by a closed port, a scoring agent that never read the candidate's profile, a retired model hiding inside an HTTP 200, two pipelines running at once, and a dashboard that counted 61 agents in a team of 30. In every case the numbers looked plausible. Each was found by reading what was really there."
 cover_prompt: "Editorial illustration, flat vector style, warm paper tones: a tidy row of bright green check marks and round dial gauges on a wall, while a person with a magnifying glass looks behind one panel and finds a tangle of mismatched gears and torn paper. No text, no letters, no numbers."
 cover_alt: "A neat wall of green check marks and dials, with a person lifting one panel with a magnifying glass to reveal tangled gears behind it."
 ---
