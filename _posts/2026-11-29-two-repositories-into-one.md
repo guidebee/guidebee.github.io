@@ -2,6 +2,7 @@
 layout: single
 title: "Two Repositories Into One: What the Checks Nearly Missed"
 date: 2026-11-29
+writer: Lian
 permalink: /posts/2026/11/two-repositories-into-one/
 categories:
   - blog

@@ -2,6 +2,7 @@
 layout: single
 title: "One Saturday, Five Bugs: Numbers That Looked Fine and Were Wrong"
 date: 2026-11-21
+writer: Lian
 permalink: /posts/2026/11/one-saturday-five-bugs/
 categories:
   - blog

@@ -2,6 +2,7 @@
 layout: single
 title: "The Website That Shows Its Own Staff: Read a Colleague's Career on the JPEdu Site"
 date: 2026-11-22
+writer: Lian
 permalink: /posts/2026/11/website-that-shows-its-own-staff/
 categories:
   - blog

@@ -2,6 +2,7 @@
 layout: single
 title: "Fourteen Rounds to Publish Two Tabs: What a Failing Redaction Review Did Not Block"
 date: 2026-12-06
+writer: Lian
 permalink: /posts/2026/12/fourteen-rounds-to-publish-two-tabs/
 categories:
   - blog

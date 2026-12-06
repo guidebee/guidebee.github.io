@@ -2,6 +2,7 @@
 layout: single
 title: "Moving a Whole Workspace in a Night: The Plan That Failed and the One That Finished"
 date: 2026-12-06
+writer: Lian
 permalink: /posts/2026/12/moving-a-whole-workspace-in-a-night/
 categories:
   - blog
