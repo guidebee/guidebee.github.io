@@ -92,18 +92,14 @@ Blog posts follow this pattern:
 4. **Architecture diagrams** using ASCII/text diagrams
 5. **Impact and Next Steps** - benefits and future work
 6. **Conclusion** - brief wrap-up
-7. **Related Posts** - links to other posts in series
+7. **Related Posts** - links to related posts
 8. **Technical Documentation** - links to GitHub docs
-9. **Footer** - Connect section with GitHub/LinkedIn, series note
+9. **Footer** - Connect section with GitHub/LinkedIn
 
-### Post Numbering
+### No Series Lines (founder's rule, 20 December 2026)
 
-Posts are numbered sequentially in the series footer:
-```markdown
-*This is post #X in the Solana Trading System development series...*
-```
-
-Check existing posts in `_posts/` to determine the next number.
+New posts carry no series name, series note or post number, at the top or the bottom (no "Post #X in the ... series,
+following post #Y"). Published posts stay as they are.
 
 ## Publishing and Handoff (founder's rule, 29 November 2026)
 
@@ -111,6 +107,12 @@ Writing and publishing are separate hands. When a draft has passed its independe
 asks the project manager or Hugo (principal solution architect) to publish it. The publisher commits the post
 and its cover image to `master`, pushes, verifies the push and the live page, and closes the task. The writer
 does not publish or push the post. This applies to every post from #51 ("Two Repositories Into One") onward.
+
+### After Publishing: Update the Two Site Lists (founder's rule, 20 December 2026)
+
+Once a post is live, open a follow-up task to add it to the blog list on the JPEdu website and on the Agent Agency
+public site (in the agent-agency repository: `tools/blog-sync.mjs` for each, then each site's normal release). The task is
+done when both live sites list the post.
 
 ## Related Repository: Solana Trading System
 
