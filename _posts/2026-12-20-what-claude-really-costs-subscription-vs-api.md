@@ -41,6 +41,38 @@ The fee column is the list price of each plan for two weeks, not what was paid: 
 
 At the same pace over a month, that is about US$9,000 metered against US$220 in fees.
 
+![Bar chart: US$220 a month in subscription fees against about US$9,000 for the same tokens metered](../images/claude-cost-month.png)
+
+## The data behind the figures
+
+Everything below was collected from real work: the session history Claude Code keeps on the machine, and the run records of the team's agent platform. The period is 14 days, 6 to 20 December 2026.
+
+| Subscription | Sessions | Model replies | Tokens | Metered value (US$) |
+|---|---|---|---|---|
+| 1 (Max) | 6,036 | 62,105 | 4.96 billion | about 2,030 |
+| 2 (Max) | 3,537 | 48,054 | 5.08 billion | about 1,830 |
+| 3 (Pro) | 653 | 9,681 | 1.03 billion | about 350 |
+| **Total** | **10,226** | **119,840** | **11.06 billion** | **about 4,200** |
+
+By model:
+
+| Model | Replies | Metered value (US$) |
+|---|---|---|
+| Sonnet 5.5 | 95,056 | about 2,700 |
+| Opus 5.5 | 22,678 | about 1,340 |
+| Fable 5.2 | 1,377 | about 170 |
+| Haiku 5.5 | 729 | about 3 |
+
+![Column chart of the metered value of the subscription work for each of 14 days, far above the daily fee of US$7](../images/claude-cost-daily.png)
+
+### The agent runs
+
+The platform's own records show 9,894 Claude runs on the subscriptions in the same period, by 41 agents. 98.6% finished without an error, the median run took about a minute and a half, and together they ran for about 510 hours.
+
+![Bar chart of Claude agent runs by role, led by developer, project manager and solution architect](../images/claude-cost-roles.png)
+
+Sessions and runs are counted by different tools and do not match one to one. Only 53 of the 10,226 sessions were interactive, but they are long: they account for about 29% of the value.
+
 ## How it was measured
 
 Claude Code keeps a history of each session on the machine, including the tokens used by every reply. The operator's team added these up for each subscription and priced them at [Anthropic's published rates](https://platform.claude.com/docs/en/about-claude/pricing).
@@ -52,25 +84,31 @@ A calculation like this is only useful if it matches a real invoice, so the same
 | Session history at list rates | 134.80 |
 | Amount billed, before tax | 127.46 |
 
+The metered check covers 1,428 replies and about 171 million tokens.
+
 The two were within 6%. The billed ratio (about 0.95) was then applied to the subscription figures, so the API-equivalent values in the table above already include it (before the ratio, at list rates, they were about 2,150, 1,930 and 367).
 
 An earlier attempt had used only the run records of the team's agent platform. It showed far less metered usage than the invoice, because it did not record interactive sessions. The session history did.
 
-## Where the metered money went
+## Where the money goes
 
-This split covers only the metered usage on the cloud platform, which used two models (Sonnet and Fable). It does not describe the three subscriptions, whose mix was not broken down. Like the totals above, it includes the operator's own interactive sessions. By calculated cost:
+Almost all the tokens were cache reads, but cache writes cost the most. This is the subscription work, priced at list rates:
 
-| Item | Share |
-|---|---|
-| Writing to the prompt cache | about 60% |
-| Reading from the prompt cache | about 20% |
-| The model's replies | about 17% |
-| New input that was not cached | close to nothing |
+![Two bar charts: cache reads are 95% of tokens but 31% of cost, cache writes are 5% of tokens but 54% of cost](../images/claude-cost-mix.png)
 
-Agents reread the same large context again and again. Caching made each reread cheap, but writing that context to the cache was the largest cost.
+| Token type | Tokens | Share of cost |
+|---|---|---|
+| Cache reads | 10.49 billion | 31% |
+| Cache writes | 516 million | 54% |
+| Replies (output) | 54 million | 15% |
+| Uncached input | 263 thousand | under 1% |
+
+Agents reread the same large context again and again. Caching made each reread cheap, but writing that context to the cache was the largest cost. The metered usage showed the same pattern.
 
 ## Limits of this sample
 
+- **The monthly figures are a projection.** US$9,000 and US$220 are two weeks scaled to a month. The measured figures are US$4,200 and US$103.
+- **The bill check is small.** It covers about US$135 of metered usage, on two models, and was applied to a much larger total.
 - **The period was unusual.** Two of the three subscriptions were on a one-month trial of the Max plan. Pro plans have far less room, so the same pace would not fit on them.
 - **Metered billing would change behaviour.** The team would probably have run less and chosen cheaper models. US$4,200 is what the same tokens cost, not what would have been spent.
 - **Only Claude Code on one machine was counted.** Web and phone use is missing.
