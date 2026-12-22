@@ -12,10 +12,10 @@ tags:
   - agent-agency
   - architecture
 excerpt: "A bird's-eye view of the platform that runs our AI team: one permanent record at the centre, a dispatcher that decides who works, people who direct it, and the places where it is built to grow."
-cover_alt: "A map seen from above at night: one bright building at the centre, with lit roads leading out to smaller buildings, two of them drawn in dashed outline."
+cover_alt: "A map seen from above at night: one bright building at the centre, with lit roads leading out to smaller buildings and two empty plots drawn in dashed outline."
 ---
 
-![A map seen from above at night: one bright building at the centre, with lit roads leading out to smaller buildings, two of them drawn in dashed outline.](../images/agent-agency-from-above-cover.jpg)
+![A map seen from above at night: one bright building at the centre, with lit roads leading out to smaller buildings and two empty plots drawn in dashed outline.](../images/agent-agency-from-above-cover.jpg)
 
 Most writing about AI agents starts with the model. This post starts somewhere else: with the building the agents work in.
 
