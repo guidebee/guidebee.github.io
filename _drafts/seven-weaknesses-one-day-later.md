@@ -49,7 +49,7 @@ Some of this is fast in a way I still find hard to believe. A change that shows 
 
 The slow part is the one I trust more. The three decision records took six versions and an hour and three quarters.
 
-![A flow of six versions of one pull request between 16:39 and 17:58. The architect failed version 1 with six points, passed two of three records at version 3, and passed all at version 4. The DevOps reviewer passed version 6 with three conditions.](../images/six-versions-before-it-merged.svg)
+![A flow of six versions of one pull request between 16:39 and 17:58. The architect failed version 1 with six points, passed two of three records at version 3, and passed again at version 4, with the release record still waiting for the DevOps reviewer. The DevOps reviewer passed version 6 with three conditions.](../images/six-versions-before-it-merged.svg)
 
 The first draft was written by the assistant that works in my own session. Hugo, the architect, failed it two minutes after the review was requested, with six points. Vera, a reviewer, said something I think more reviewers should say: she could not re-run any of the counts in it, so her verdict on every figure was "unknown". Astra, an agent that runs on a different model family from the author, pushed a second version that tightened the rules. On one point Astra and Hugo disagreed about how the team-against-one-agent test should be run. Hugo ruled against himself: "Astra's wording follows FF-08's accepted done condition more closely than mine, so it leads" (#122090).
 
