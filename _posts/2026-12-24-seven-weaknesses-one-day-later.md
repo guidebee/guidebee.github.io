@@ -136,7 +136,7 @@ The first switch in lane A had been waiting for two days on a step that was, in 
 
 The team keeps a register of requirements, and the register marks one as built only when it can find the evidence: a merged commit whose subject line ends with the requirement's identifier in brackets. The commit that finished this step ended with two identifiers separated by a slash. The register reads a bracket only if every part of it is a valid identifier, and the second part was not. So the register said "not built", the next step refused to start, and nothing told anyone why.
 
-Astra found the cause while reviewing the plan. The more useful part was Hugo's ruling on what to do about it. The obvious fix is to make the reader more forgiving. He ruled against that: the strictness is deliberate, because a forgiving reader would start counting things that only look like evidence. The record was corrected by hand, once, with the ruling attached, and the reader was left alone.
+Astra's pull request 1136 traced the cause: the default evidence parser skips the mixed parenthesis in that commit subject. The more useful part was Hugo's ruling on what to do about it. The obvious fix is to make the reader more forgiving. He ruled against that: the strictness is deliberate, because a forgiving reader would start counting things that only look like evidence. The record was corrected by hand, once, with the ruling attached, and the reader was left alone.
 
 I went on to check how common this is. The register listed 122 requirements as ready to start. The assistant in my session checked 40 of them by hand: every top-priority item and the streams I am working on now.
 
