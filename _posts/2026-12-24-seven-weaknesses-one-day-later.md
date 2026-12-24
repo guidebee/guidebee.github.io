@@ -101,7 +101,7 @@ That is slower than a script that closes 2,000 tasks tonight. I prefer it. A rec
 
 This one had a real incident behind it on the same day. A release was started earlier today and the release script stopped before its first line ran. A default value in its parameter list was written in a form that the older Windows shell on the machine refuses. Rollback runs the same script, so for a while the team could go neither forward nor back by the normal route.
 
-The repair was small and merged in three minutes. Two releases went out later in the day, at 17:14 and 18:39, and each passed 110 of 110 health checks. The second ran through the normal release task, which confirms the repaired script in use. The repair is not the interesting part. The interesting part is that checks existed and none of them could have caught this. The check that runs before every release tests each reason to refuse and then stops just short of calling the release script. The test for that check replaces the release script with a stand-in. So the one file that mattered was never started by anything until the moment it was needed.
+The repair was small. Two releases went out later in the day, at 17:14 and 18:39, and each passed 110 of 110 health checks. The second ran through the normal release task, which confirms the repaired script in use. The repair is not the interesting part. The interesting part is that checks existed and none of them could have caught this. The check that runs before every release tests each reason to refuse and then stops just short of calling the release script. The test for that check replaces the release script with a stand-in. So the one file that mattered was never started by anything until the moment it was needed.
 
 ![A flow chart of the proposed release rule. Rehearse the switch, then rehearse the return, on a throwaway copy. Only then the live switch and a health check. A failed rehearsal is refused with no live interruption. An unhealthy release goes to a recovery copy of the last good scripts kept outside the live folder.](../images/prove-the-way-back.svg)
 
@@ -138,11 +138,11 @@ The team keeps a register of requirements, and the register marks one as built o
 
 Astra found the cause while reviewing the plan. The more useful part was Hugo's ruling on what to do about it. The obvious fix is to make the reader more forgiving. He ruled against that: the strictness is deliberate, because a forgiving reader would start counting things that only look like evidence. The record was corrected by hand, once, with the ruling attached, and the reader was left alone.
 
-I went on to check how common this is. The register listed 122 requirements as ready to start. The assistant in my session checked the 40 highest-priority ones by hand.
+I went on to check how common this is. The register listed 122 requirements as ready to start. The assistant in my session checked 40 of them by hand: every top-priority item and the streams I am working on now.
 
-![A single stacked bar of 40 requirements listed as ready: 14 were already built or delivered, 2 were partly done, and 24 were really ready.](../images/ready-is-not-always-ready.svg)
+![A single stacked bar of 40 requirements listed as ready: 14 were already built or delivered, 2 were partly done, and the other 24 were not shown to be built.](../images/ready-is-not-always-ready.svg)
 
-Fourteen of the forty had already been built or delivered. The work was done and the record had not caught up. That is the "closing the loop" weakness again, in a different table, and it matters for idling: when a project manager looks at a list of 122 ready items of which a third are finished, it is hard to see that the real supply of work is short.
+Fourteen of the forty had already been built or delivered. The work was done and the record had not caught up. That is the "closing the loop" weakness again, in a different table, and it matters for idling: when a project manager looks at a list of 122 ready items and at least 14 of the 40 checked are already finished, it is hard to see that the real supply of work is short. Those 40 were the high-priority end of the list, so the rate across all 122 is unknown.
 
 ### Built in a day, and failed in a day
 
@@ -166,6 +166,6 @@ Three things stay with me.
 
 **Writing a decision is cheap for this team, and that is a risk.** Three records, a coverage page and a task plan appeared in an afternoon. Its decision records are now numbered up to 162. The honest measure is not how many it can write but how many are built, switched on and shown to work, and by that measure today's score is two changes merged with their switches off.
 
-**What I got from asking was a reviewed "not yet".** I asked whether the problems were addressed. A weaker team, human or not, would have said yes and shown me the documents. This one failed its own first draft in three minutes, told me my numbers were stale, refused to count 329 tasks as closable, and told me that for the safety boundary the missing piece is my decision. I can work with that.
+**What I got from asking was a reviewed "not yet".** I asked whether the problems were addressed. A weaker team, human or not, would have said yes and shown me the documents. This one failed its own first draft two minutes after review was requested, told me my numbers were stale, refused to count 329 tasks as closable, and told me that for the safety boundary the missing piece is my decision. I can work with that.
 
 I will come back to this list when there is something measured to report. The dates I am watching: the first switch in the reading chain and its 48-hour verdict, the dry-run report on the answered pile, and the first rehearsal of a release that includes the way back.
