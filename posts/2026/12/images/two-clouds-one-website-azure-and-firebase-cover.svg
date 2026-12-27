@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Two bright islands with the same white lighthouse on each, joined by a yellow footbridge, with a signpost pointing to the left one.">
+  <rect width="1600" height="900" fill="#4FC3F7"/>
+  <rect y="560" width="1600" height="340" fill="#29A8E0"/>
+  <circle cx="1400" cy="150" r="110" fill="#FFE066"/>
+  <path d="M0 640 Q100 610 200 640 T400 640 T600 640 T800 640 T1000 640 T1200 640 T1400 640 T1600 640" fill="none" stroke="#8EDCFB" stroke-width="10" stroke-linecap="round"/>
+  <path d="M0 760 Q100 730 200 760 T400 760 T600 760 T800 760 T1000 760 T1200 760 T1400 760 T1600 760" fill="none" stroke="#8EDCFB" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="400" cy="640" rx="290" ry="85" fill="#FF8A65"/>
+  <ellipse cx="1200" cy="640" rx="290" ry="85" fill="#FF8A65"/>
+  <ellipse cx="400" cy="615" rx="250" ry="62" fill="#FFB74D"/>
+  <ellipse cx="1200" cy="615" rx="250" ry="62" fill="#FFB74D"/>
+  <rect x="650" y="585" width="300" height="26" rx="8" fill="#FFD93D"/>
+  <rect x="650" y="570" width="300" height="8" rx="4" fill="#F4A100"/>
+  <rect x="700" y="611" width="14" height="40" fill="#F4A100"/>
+  <rect x="800" y="611" width="14" height="40" fill="#F4A100"/>
+  <rect x="890" y="611" width="14" height="40" fill="#F4A100"/>
+  <g>
+    <polygon points="350,250 450,250 475,600 325,600" fill="#FFFFFF"/>
+    <polygon points="341,330 459,330 463,380 337,380" fill="#E53935"/>
+    <polygon points="334,450 466,450 470,500 330,500" fill="#E53935"/>
+    <rect x="335" y="210" width="130" height="40" fill="#37474F"/>
+    <rect x="360" y="215" width="80" height="30" fill="#FFF59D"/>
+    <polygon points="325,210 475,210 400,150" fill="#E53935"/>
+  </g>
+  <g>
+    <polygon points="1150,250 1250,250 1275,600 1125,600" fill="#FFFFFF"/>
+    <polygon points="1141,330 1259,330 1263,380 1137,380" fill="#E53935"/>
+    <polygon points="1134,450 1266,450 1270,500 1130,500" fill="#E53935"/>
+    <rect x="1135" y="210" width="130" height="40" fill="#37474F"/>
+    <rect x="1160" y="215" width="80" height="30" fill="#FFF59D"/>
+    <polygon points="1125,210 1275,210 1200,150" fill="#E53935"/>
+  </g>
+  <rect x="613" y="470" width="14" height="140" fill="#6D4C41"/>
+  <polygon points="540,460 670,460 670,510 540,510 505,485" fill="#FFFDF5" stroke="#6D4C41" stroke-width="6" stroke-linejoin="round"/>
+</svg>
