@@ -32,7 +32,7 @@ This post is the detailed version: how both sides are deployed, what nearly went
 - **Two complete copies.** Azure is live. Firebase, Cloud Run and MySQL are the failover, with the same version and the same data.
 - **The switch was two DNS records,** made by a script that puts them back by itself if the real addresses do not work.
 - **The last review of the plan paid off.** It found a deploy check that would have blocked every release after the switch.
-- **Azure costs more at our size:** about US$103 a month at list prices, against under US$3 for the Google side, not counting the MySQL hosting.
+- **Azure costs more at our size:** about US$103 a month at list prices, against an estimated under US$3 for the Google side (it assumes our free compute allowance holds and charges all traffic at US$0.19 per GiB), not counting the MySQL hosting.
 
 ## What is being hosted
 
@@ -58,7 +58,7 @@ Not everything has a twin. Sign-in, the console's own live data, the contact for
 | Azure service | What it does for us | How it is set up |
 |---|---|---|
 | Static Web Apps, two | serve the website and the console | East Asia, one custom address and certificate each. Free plan |
-| Edge network (CDN) | keeps copies of the pages close to visitors | left for the future, and not in use: about US$26.50 a month for each site was more than I wanted to pay |
+| Edge network (CDN) | keeps copies of the pages close to visitors | left for the future, and not in use on the evening of the switch; it would add about US$26.50 a month for each site |
 | Container Apps | runs the data service | 0.5 of a processor, 1 GiB of memory, one copy always on, up to three |
 | Azure Database for PostgreSQL | holds the public record | Flexible Server, version 16, smallest size, 32 GB, 7 days of backups |
 | Container Registry | stores the data service's image | Basic plan; the service pulls the image with its own Azure identity |
@@ -67,6 +67,8 @@ Not everything has a twin. Sign-in, the console's own live data, the contact for
 | Managed identity | lets GitHub Actions deploy | trusted for one repository and branch, no stored password |
 | Storage account | holds encrypted backups of the team's own database | files can be added but not changed by the machine that sends them |
 | Virtual machine, small | will watch that the system and its backups are fresh | in the same network, no public address; still being set up |
+
+Later that evening we made four of these parts larger, for reasons that have nothing to do with the website. The table and the costs below describe the setup as it was when the website switched.
 
 A page view takes two paths. The page itself comes from Static Web Apps. The page then asks the data service for the latest record, and the service reads PostgreSQL as a user that can only read. Writing is a separate path: only the exporter does it.
 
@@ -170,12 +172,12 @@ That last one is easy to miss. A standby nobody visits can look healthy for mont
 
 ## What it costs
 
-![Bars of monthly list price in US dollars. Azure, about 103: NAT gateway and its address 36.50, PostgreSQL 23.40, load balancer and its address 21.90, data service 15.77, container registry 5.07, static sites 0. Google, under 3: data out up to 2.30, image storage 0.10, compute and static sites 0.](../images/what-each-side-costs.svg)
+![Bars of monthly list price in US dollars. Azure, about 103: NAT gateway and its address 36.50, PostgreSQL 23.40, load balancer and its address 21.90, data service 15.77, container registry 5.07, static sites 0. Google, under 3: data out an estimated 2.30, image storage 0.10, compute and static sites 0, assuming the free allowance is available.](../images/what-each-side-costs.svg)
 
 | Azure part | List price, US$ a month | Measured on 26 December, A$ |
 |---|---|---|
 | NAT gateway and its fixed address | 36.50 | 1.87 |
-| PostgreSQL, smallest size, 32 GB | 23.40 | 1.16 |
+| PostgreSQL, smallest size, 32 GB | 23.40 | 1.15 |
 | Load balancer and its address | 21.90 | 1.09 |
 | Data service, one copy always running (list price for 730 idle hours, before Azure's free grant, so not the expected bill) | 15.77 | not billed yet |
 | Container registry | 5.07 | 0.25 |
@@ -184,12 +186,12 @@ That last one is easy to miss. A standby nobody visits can look healthy for mont
 
 | Google part | What we used | Free allowance | Estimated US$ a month |
 |---|---|---|---|
-| Cloud Run compute | 27,548 seconds and 12,031 requests in 22 days | 180,000 CPU-seconds and 2 million requests a month | 0 |
-| Data out | 9.4 GB in 22 days | none that applies here | up to 2.30 |
+| Cloud Run compute | 27,548 seconds and 12,031 requests in 22 days | 180,000 CPU-seconds and 2 million requests a month | 0, assuming the free allowance on our shared billing account is still available |
+| Data out | 9.4 GB to the internet in 22 days (4.4 GB more went to Google's own services and is not counted) | none that applies here | about 2.30, an estimate that charges all of it at US$0.19 per GiB; the real rate depends on where the visitors are |
 | Firebase Hosting | 2.4 GB in 30 days; busiest day 281 MB | 360 MB a day | 0 |
 | Image storage | 1.3 GB | 0.5 GiB | about 0.10 |
 
-The daily amounts are rounded separately, so they add up to A$4.37; the unrounded total is A$4.36. These columns are not the same kind of number. The Azure figures are list prices beside one day of real billing. The Google figures are measured use multiplied by list prices, because I have no itemised Google bill to compare. The table is the setup on the evening of the switch. The edge network in the diagram is not in it, because we do not use it. The storage account and the virtual machine are not counted, because they do not serve the website. MySQL sits on shared hosting that I pay a flat fee for and use for other things, so it is left out.
+These columns are not the same kind of number. The Azure figures are list prices beside one day of real billing. The Google figures are measured use multiplied by list prices, because I have no itemised Google bill to compare. The table is the setup on the evening of the switch. The edge network in the diagram is not in it, because we do not use it. The storage account and the virtual machine are not counted, because they do not serve the website. MySQL sits on shared hosting that I pay a flat fee for and use for other things, so it is left out.
 
 The gap is not that one cloud is expensive. It is **what each one charges for.** At our size the Google side sleeps between visits and fits inside free allowances. The Azure side stands ready all day: a database server, a warm copy of the data service, a gateway.
 
