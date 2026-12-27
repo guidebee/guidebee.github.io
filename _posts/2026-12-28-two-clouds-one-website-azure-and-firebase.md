@@ -53,12 +53,12 @@ Not everything has a twin. Sign-in, the console's own live data, the contact for
 
 ## What we deployed in Azure
 
-![A diagram of the Azure deployment. Worldwide: an edge network in front of the console, a test that is being switched on. In East Asia, two Static Web Apps serve the website and the console. In Australia East, a virtual network holds a load balancer, the Container Apps data service and a NAT gateway; beside it are PostgreSQL, a container registry, a storage account for backups, a small virtual machine and a managed identity. My machine writes the database and the backups. GitHub Actions deploys through the managed identity.](../images/azure-resources.svg)
+![A diagram of the Azure deployment. Worldwide: an edge network in front of the console, marked as optional and not in use. In East Asia, two Static Web Apps serve the website and the console. In Australia East, a virtual network holds a load balancer, the Container Apps data service and a NAT gateway; beside it are PostgreSQL, a container registry, a storage account for backups, a small virtual machine and a managed identity. My machine writes the database and the backups. GitHub Actions deploys through the managed identity.](../images/azure-resources.svg)
 
 | Azure service | What it does for us | How it is set up |
 |---|---|---|
-| Static Web Apps, two | serve the website and the console | East Asia, one custom address and certificate each. Free plan for the website; the console moved to the Standard plan for the edge test |
-| Edge network (CDN) | keeps copies of the pages close to visitors | a test on the console only; it was still being switched on when I wrote this |
+| Static Web Apps, two | serve the website and the console | East Asia, one custom address and certificate each. Free plan |
+| Edge network (CDN) | keeps copies of the pages close to visitors | optional, and not in use: about US$26.50 a month for each site was more than I wanted to pay |
 | Container Apps | runs the data service | 0.5 of a processor, 1 GiB of memory, one copy always on, up to three |
 | Azure Database for PostgreSQL | holds the public record | Flexible Server, version 16, smallest size, 32 GB, 7 days of backups |
 | Container Registry | stores the data service's image | Basic plan; the service pulls the image with its own Azure identity |
@@ -189,7 +189,7 @@ That last one is easy to miss. A standby nobody visits can look healthy for mont
 | Firebase Hosting | 2.4 GB in 30 days; busiest day 281 MB | 360 MB a day | 0 |
 | Image storage | 1.3 GB | 0.5 GB | about 0.10 |
 
-These columns are not the same kind of number. The Azure figures are list prices beside one day of real billing. The Google figures are measured use multiplied by list prices, because I have no itemised Google bill to compare. The table is the setup on the evening of the switch. The edge test on the console adds about US$26.50 a month while it runs, and the storage account and the virtual machine are not counted, because they do not serve the website. MySQL sits on shared hosting that I pay a flat fee for and use for other things, so it is left out.
+These columns are not the same kind of number. The Azure figures are list prices beside one day of real billing. The Google figures are measured use multiplied by list prices, because I have no itemised Google bill to compare. The table is the setup on the evening of the switch. The edge network in the diagram is not in it, because we do not use it. The storage account and the virtual machine are not counted, because they do not serve the website. MySQL sits on shared hosting that I pay a flat fee for and use for other things, so it is left out.
 
 The gap is not that one cloud is expensive. It is **what each one charges for.** At our size the Google side sleeps between visits and fits inside free allowances. The Azure side stands ready all day: a database server, a warm copy of the data service, a gateway.
 
