@@ -7,6 +7,7 @@ permalink: /posts/2026/12/two-clouds-one-website-azure-and-firebase/
 categories:
   - blog
 tags:
+  - agent-hub
   - azure
   - firebase
   - deployment
