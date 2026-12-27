@@ -53,12 +53,12 @@ Not everything has a twin. Sign-in, the console's own live data, the contact for
 
 ## What we deployed in Azure
 
-![A diagram of the Azure deployment. Worldwide: an edge network in front of the console, marked as optional and not in use. In East Asia, two Static Web Apps serve the website and the console. In Australia East, a virtual network holds a load balancer, the Container Apps data service and a NAT gateway; beside it are PostgreSQL, a container registry, a storage account for backups, a small virtual machine and a managed identity. My machine writes the database and the backups. GitHub Actions deploys through the managed identity.](../images/azure-resources.svg)
+![A diagram of the Azure deployment. Worldwide: an edge network in front of the console, marked as for the future and not in use. In East Asia, two Static Web Apps serve the website and the console. In Australia East, a virtual network holds a load balancer, the Container Apps data service and a NAT gateway; beside it are PostgreSQL, a container registry, a storage account for backups, a small virtual machine and a managed identity. My machine writes the database and the backups. GitHub Actions deploys through the managed identity.](../images/azure-resources.svg)
 
 | Azure service | What it does for us | How it is set up |
 |---|---|---|
 | Static Web Apps, two | serve the website and the console | East Asia, one custom address and certificate each. Free plan |
-| Edge network (CDN) | keeps copies of the pages close to visitors | optional, and not in use: about US$26.50 a month for each site was more than I wanted to pay |
+| Edge network (CDN) | keeps copies of the pages close to visitors | left for the future, and not in use: about US$26.50 a month for each site was more than I wanted to pay |
 | Container Apps | runs the data service | 0.5 of a processor, 1 GiB of memory, one copy always on, up to three |
 | Azure Database for PostgreSQL | holds the public record | Flexible Server, version 16, smallest size, 32 GB, 7 days of backups |
 | Container Registry | stores the data service's image | Basic plan; the service pulls the image with its own Azure identity |
