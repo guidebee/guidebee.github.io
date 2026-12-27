@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Two sheets of paper side by side on a warm coral background. The left one is stamped with a question mark; the right one carries a green tick, held up by a second pair of hands.">
+  <rect width="1600" height="900" fill="#FF7A59"/>
+  <circle cx="1330" cy="170" r="150" fill="#FFD166"/>
+  <rect x="190" y="170" width="450" height="580" rx="22" fill="#FFF4E0" transform="rotate(-4 415 460)"/>
+  <rect x="250" y="260" width="300" height="18" rx="9" fill="#F3B6A0" transform="rotate(-4 415 460)"/>
+  <rect x="250" y="310" width="330" height="18" rx="9" fill="#F3B6A0" transform="rotate(-4 415 460)"/>
+  <rect x="250" y="360" width="260" height="18" rx="9" fill="#F3B6A0" transform="rotate(-4 415 460)"/>
+  <text x="415" y="640" font-family="Georgia, serif" font-size="230" font-weight="700" text-anchor="middle" fill="#C2410C" transform="rotate(-4 415 460)">?</text>
+  <rect x="960" y="150" width="450" height="580" rx="22" fill="#FFFDF5" transform="rotate(3 1185 440)"/>
+  <rect x="1020" y="240" width="300" height="18" rx="9" fill="#FFD6A5" transform="rotate(3 1185 440)"/>
+  <rect x="1020" y="290" width="330" height="18" rx="9" fill="#FFD6A5" transform="rotate(3 1185 440)"/>
+  <rect x="1020" y="340" width="260" height="18" rx="9" fill="#FFD6A5" transform="rotate(3 1185 440)"/>
+  <circle cx="1185" cy="560" r="105" fill="#7CB518" transform="rotate(3 1185 440)"/>
+  <path d="M1130 560 L1170 605 L1245 515" fill="none" stroke="#FFFDF5" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" transform="rotate(3 1185 440)"/>
+  <circle cx="1185" cy="800" r="70" fill="#8D5524"/>
+  <circle cx="1060" cy="790" r="70" fill="#8D5524"/>
+  <rect x="1020" y="700" width="60" height="80" rx="28" fill="#8D5524"/>
+  <rect x="1140" y="700" width="60" height="80" rx="28" fill="#8D5524"/>
+</svg>
