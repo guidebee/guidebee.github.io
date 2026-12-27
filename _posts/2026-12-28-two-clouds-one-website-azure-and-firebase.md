@@ -32,7 +32,7 @@ This post is the detailed version: how both sides are deployed, what nearly went
 - **Two complete copies.** Azure is live. Firebase, Cloud Run and MySQL are the failover, with the same version and the same data.
 - **The switch was two DNS records,** made by a script that puts them back by itself if the real addresses do not work.
 - **The last review of the plan paid off.** It found a deploy check that would have blocked every release after the switch.
-- **Azure costs more at our size:** about US$81 a month at list prices, against under US$3 for the Google side, not counting the MySQL hosting.
+- **Azure costs more at our size:** about US$103 a month at list prices, against under US$3 for the Google side, not counting the MySQL hosting.
 
 ## What is being hosted
 
@@ -50,6 +50,27 @@ There are four parts, and each has a twin.
 Static files make this much easier. The website and the console are exported as plain folders, so either cloud can serve them. The data service is one container image, and the same image runs in both places.
 
 Not everything has a twin. Sign-in, the console's own live data, the contact form and the DNS itself exist once, on Google. If one of those is down, neither copy helps. "Two clouds" describes the hosting, not the whole system.
+
+## What we deployed in Azure
+
+![A diagram of the Azure deployment. Worldwide: an edge network in front of the console, a test that is being switched on. In East Asia, two Static Web Apps serve the website and the console. In Australia East, a virtual network holds a load balancer, the Container Apps data service and a NAT gateway; beside it are PostgreSQL, a container registry, a storage account for backups, a small virtual machine and a managed identity. My machine writes the database and the backups. GitHub Actions deploys through the managed identity.](../images/azure-resources.svg)
+
+| Azure service | What it does for us | How it is set up |
+|---|---|---|
+| Static Web Apps, two | serve the website and the console | East Asia, one custom address and certificate each. Free plan for the website; the console moved to the Standard plan for the edge test |
+| Edge network (CDN) | keeps copies of the pages close to visitors | a test on the console only; it was still being switched on when I wrote this |
+| Container Apps | runs the data service | 0.5 of a processor, 1 GiB of memory, one copy always on, up to three |
+| Azure Database for PostgreSQL | holds the public record | Flexible Server, version 16, smallest size, 32 GB, 7 days of backups |
+| Container Registry | stores the data service's image | Basic plan; the service pulls the image with its own Azure identity |
+| Virtual network and NAT gateway | give the data service one fixed address going out | the database firewall admits that address |
+| Load balancer and public address | bring requests in to the data service | created and managed by Container Apps, but billed to us |
+| Managed identity | lets GitHub Actions deploy | trusted for one repository and branch, no stored password |
+| Storage account | holds encrypted backups of the team's own database | files can be added but not changed by the machine that sends them |
+| Virtual machine, small | will watch that the system and its backups are fresh | in the same network, no public address; still being set up |
+
+A page view takes two paths. The page itself comes from Static Web Apps. The page then asks the data service for the latest record, and the service reads PostgreSQL as a user that can only read. Writing is a separate path: only the exporter does it.
+
+The last two rows are not part of the website, and the website does not depend on them.
 
 ## Why move at all?
 
@@ -149,16 +170,17 @@ That last one is easy to miss. A standby nobody visits can look healthy for mont
 
 ## What it costs
 
-![Bars of monthly list price in US dollars. Azure, about 81: NAT gateway and its address 36.50, PostgreSQL 23.40, data service 15.77, container registry 5.07, static sites 0. Google, under 3: data out up to 2.30, image storage 0.10, compute and static sites 0.](../images/what-each-side-costs.svg)
+![Bars of monthly list price in US dollars. Azure, about 103: NAT gateway and its address 36.50, PostgreSQL 23.40, load balancer and its address 21.90, data service 15.77, container registry 5.07, static sites 0. Google, under 3: data out up to 2.30, image storage 0.10, compute and static sites 0.](../images/what-each-side-costs.svg)
 
 | Azure part | List price, US$ a month | Measured on 26 December, A$ |
 |---|---|---|
 | NAT gateway and its fixed address | 36.50 | 1.87 |
 | PostgreSQL, smallest size, 32 GB | 23.40 | 1.16 |
+| Load balancer and its address | 21.90 | 1.09 |
 | Data service, one copy always running | 15.77 | not billed yet |
 | Container registry | 5.07 | 0.25 |
 | Two static sites | 0 | 0 |
-| **Total** | **about 81** | **3.27** |
+| **Total** | **about 103** | **4.36** |
 
 | Google part | What we used | Free allowance | Estimated US$ a month |
 |---|---|---|---|
@@ -167,11 +189,13 @@ That last one is easy to miss. A standby nobody visits can look healthy for mont
 | Firebase Hosting | 2.4 GB in 30 days; busiest day 281 MB | 360 MB a day | 0 |
 | Image storage | 1.3 GB | 0.5 GB | about 0.10 |
 
-These columns are not the same kind of number. The Azure figures are list prices beside one day of real billing. The Google figures are measured use multiplied by list prices, because I have no itemised Google bill to compare. MySQL sits on shared hosting that I pay a flat fee for and use for other things, so it is left out.
+These columns are not the same kind of number. The Azure figures are list prices beside one day of real billing. The Google figures are measured use multiplied by list prices, because I have no itemised Google bill to compare. The table is the setup on the evening of the switch. The edge test on the console adds about US$26.50 a month while it runs, and the storage account and the virtual machine are not counted, because they do not serve the website. MySQL sits on shared hosting that I pay a flat fee for and use for other things, so it is left out.
 
 The gap is not that one cloud is expensive. It is **what each one charges for.** At our size the Google side sleeps between visits and fits inside free allowances. The Azure side stands ready all day: a database server, a warm copy of the data service, a gateway.
 
-**The largest item is a surprise.** The NAT gateway and its address were 57% of the measured bill. They have one job: to give the data service a fixed address, so the database firewall can let it in. We are paying more for the lock than for the database. A private network between the two may remove it. We have not checked yet, and that is the first thing I will ask for.
+**The largest item is a surprise.** The NAT gateway and its address were 43% of the measured bill. They have one job: to give the data service a fixed address, so the database firewall can let it in. We are paying more for the lock than for the database. A private network between the two may remove it. We have not checked yet, and that is the first thing I will ask for.
+
+**The second surprise is a part we never created.** Container Apps made a load balancer and a second public address for itself, in a separate resource group. The first version of this cost table missed them, because it looked only at the group we made. With them, the network parts are 68% of the measured bill. If you price an Azure setup, read the bill for the whole subscription.
 
 At a hundred times the traffic, this comparison would look different. At ours, a small site that is happy to sleep belongs on the Google side of this table if cost is the only question.
 
