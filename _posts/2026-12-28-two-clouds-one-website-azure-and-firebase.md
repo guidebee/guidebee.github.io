@@ -177,7 +177,7 @@ That last one is easy to miss. A standby nobody visits can look healthy for mont
 | NAT gateway and its fixed address | 36.50 | 1.87 |
 | PostgreSQL, smallest size, 32 GB | 23.40 | 1.16 |
 | Load balancer and its address | 21.90 | 1.09 |
-| Data service, one copy always running | 15.77 | not billed yet |
+| Data service, one copy always running (list price for 730 idle hours, before Azure's free grant, so not the expected bill) | 15.77 | not billed yet |
 | Container registry | 5.07 | 0.25 |
 | Two static sites | 0 | 0 |
 | **Total** | **about 103** | **4.36** |
@@ -187,9 +187,9 @@ That last one is easy to miss. A standby nobody visits can look healthy for mont
 | Cloud Run compute | 27,548 seconds and 12,031 requests in 22 days | 180,000 CPU-seconds and 2 million requests a month | 0 |
 | Data out | 9.4 GB in 22 days | none that applies here | up to 2.30 |
 | Firebase Hosting | 2.4 GB in 30 days; busiest day 281 MB | 360 MB a day | 0 |
-| Image storage | 1.3 GB | 0.5 GB | about 0.10 |
+| Image storage | 1.3 GB | 0.5 GiB | about 0.10 |
 
-These columns are not the same kind of number. The Azure figures are list prices beside one day of real billing. The Google figures are measured use multiplied by list prices, because I have no itemised Google bill to compare. The table is the setup on the evening of the switch. The edge network in the diagram is not in it, because we do not use it. The storage account and the virtual machine are not counted, because they do not serve the website. MySQL sits on shared hosting that I pay a flat fee for and use for other things, so it is left out.
+The daily amounts are rounded separately, so they add up to A$4.37; the unrounded total is A$4.36. These columns are not the same kind of number. The Azure figures are list prices beside one day of real billing. The Google figures are measured use multiplied by list prices, because I have no itemised Google bill to compare. The table is the setup on the evening of the switch. The edge network in the diagram is not in it, because we do not use it. The storage account and the virtual machine are not counted, because they do not serve the website. MySQL sits on shared hosting that I pay a flat fee for and use for other things, so it is left out.
 
 The gap is not that one cloud is expensive. It is **what each one charges for.** At our size the Google side sleeps between visits and fits inside free allowances. The Azure side stands ready all day: a database server, a warm copy of the data service, a gateway.
 
