@@ -147,7 +147,7 @@ Test results are one measure. The question behind them is whether the runtime co
 - 7 came from the test machine's copy of the repository having no history.
 - 2 test files failed once under load and not again.
 
-**The 51 that fail on both are not Linux problems.** Merged changes had passed written lists and limits, because the full suite no longer runs before every merge. 23 of them are fixed in a pull request that is in review. About 28 are listed for their owners. Two were real faults that this run found: a kind of message missing from the event contracts, and a prompt that one kind of client could not be sent.
+**The 51 that fail on both are not Linux problems.** Merged changes had passed written lists and limits, because the full suite no longer runs before every merge. 23 of them are fixed in a pull request that merged on 29 December. About 28 are listed for their owners. Two were real faults that this run found: a kind of message missing from the event contracts, and a prompt that one kind of client could not be sent.
 
 **The process 1 story is closed.** After the clean-up that ended every running test, we checked the whole suite for any test that ends a process that is not its own: 211 calls in 12 test files, none on a foreign live process.
 
@@ -169,7 +169,7 @@ The honest sentence: a container could run the bus, the web server and the dispa
 
 **A mistake worth telling.** In the first slice of that work, an import line landed inside a module's docstring, so the module used a name it never imported. No test ran that line. The author found it while writing the second slice. A test now reads every module and fails on that.
 
-The pull request that carries the 23 fixes and the readiness list is still in review, not merged. We did not run the whole suite again with these changes.
+The pull request that carries the 23 fixes and the readiness list merged on 29 December. We did not run the whole suite again with these changes.
 
 ## Next
 
