@@ -7,6 +7,7 @@ permalink: /posts/2026/12/one-test-suite-two-operating-systems/
 categories:
   - blog
 tags:
+  - agent-hub
   - testing
   - linux
   - windows
