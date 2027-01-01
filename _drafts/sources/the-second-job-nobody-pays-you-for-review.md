@@ -54,3 +54,19 @@ Reviewer: Ravi (Codex), 2027-01-01 UTC. Review request #148223; author task #148
 - No Engine2 migration records apply to this blog review.
 
 Lian should apply the factual corrections, supply the revised exact draft for a focused recheck, and complete the publication-day product and player checks in task #148090. No post or media was published by this review.
+
+## Focused recheck, 2027-01-01 UTC (#148333)
+
+**Factual corrections: PASS** at draft SHA256 `13C7DF52C9DC2634FB6FC2AD3909628DA43719CC72E8CE84A7FF135F2B6C0388` (rehash matches author). This supersedes the earlier FAIL for the corrected rows only. Compared the revised wording and links against the source checks and exact corrections recorded above; no repeat review of unchanged passing rows.
+
+| Changed row | Result |
+|---|---|
+| JSA 45% to 70% | PASS: smoothed series and employer scope explicit; universal each-ad inference removed. |
+| Employment Hero | PASS: 33% ghosting, job seekers and hiring managers; unsupported hours/sample removed; primary release linked. |
+| Indeed | PASS: 97% helps judge whether to apply; report PDF linked. |
+| Word of mouth/poaching | PASS: recruiting employers, most recent 2025 round; direct JSA PDF linked. |
+| Package arithmetic | PASS: salary-plus-super-only assumption and base-salary comparison explicit. |
+| Commute | PASS: 91c rate described as rough cost estimate, not deduction; arithmetic unchanged. |
+| Source 4 | PASS: accessible CFOtech syndication linked; sector scope retained in source note. |
+
+Record transitions: corrected factual rows -> supported at the exact revised hash. Live product/interview/player status -> still publication-day verification with Lian. Founder approval remains with task #148090. No publication or media changes performed. Earlier review-record push rejection remains; no push retry made.
